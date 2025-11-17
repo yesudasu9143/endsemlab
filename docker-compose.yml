@@ -1,0 +1,22 @@
+version: '3.9'
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: carrental
+      MYSQL_ROOT_PASSWORD: root
+    ports: ["3307:3306"]
+    volumes: [ "mysql_data:/var/lib/mysql" ]
+
+  backend:
+    build: .
+    depends_on: [mysql]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/carrental
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    ports: ["8081:8081"]
+    command: ["java","-jar","target/carrental.jar"]
+
+volumes:
+  mysql_data:
